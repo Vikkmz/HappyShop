@@ -29,13 +29,14 @@ public class CustomerClient extends Application {
      * and is triggered by the Customer Model when needed (used by the extension helper).
      *
      */
+
     @Override
     public void start(Stage window) {
         DatabaseRW databaseRW = DatabaseRWCreator.createDatabaseRW();
 
         CustomerView cusView = new CustomerView();
         CustomerController cusController = new CustomerController();
-        CustomerModel cusModel = new CustomerModel(databaseRW);
+        CustomerModel cusModel = new OrganizedCustomerModel(databaseRW);
 
         cusView.cusController = cusController;
         cusController.cusModel = cusModel;
