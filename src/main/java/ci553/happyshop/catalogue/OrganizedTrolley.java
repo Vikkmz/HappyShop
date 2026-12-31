@@ -1,22 +1,21 @@
 package ci553.happyshop.catalogue;
 
 /**
-//Feature 1- A trolley that's organised.
-//
-//<p>Compared with {@link Trolley}, which simply appends every product,
-//an OrganizedTrolley merges products with the same ID (combining their
-//quantitie amount) and keeps the products sorted by the product ID.
-//
-//<p>It extends Trolley and overrides {@link #addProduct(Product)}, so it can
-//be used anywhere a Trolley is expected without changing the Trolley class.
+*Feature 1- A trolley that's organised.
+*
+*<p>Compared with {@link Trolley}, which simply appends every product,
+*an OrganizedTrolley merges products with the same ID (combining their
+*quantitie's amount) and keeps the products sorted by the product ID
+*
+*<p>It extends Trolley and overrides {@link #addProduct(Product)}, so it can
+*be used anywhere a Trolley is expected without changing the Trolley class
 */
 public class OrganizedTrolley extends Trolley {
 
 
    /** Adds a product, merging it with an existing entry that has the same ID,
-    // then keeps the trolley sorted by product ID.
-   //
-     // @param product the product you add
+    * * then keeps the trolley sorted by product ID
+     * @param product the product you add
     */
     @Override
     public void addProduct(Product product) {
@@ -32,11 +31,10 @@ public class OrganizedTrolley extends Trolley {
             getProducts().sort(null); // uses Product.compareTo(), which compares product IDs
         }
     }
-    //
+
     /** Finds a product in the trolley by its ID.
-     //
-     // @param productId the ID to look for
-     // @return the matching product, or null if it is not in the trolley
+     * @param productId the ID to look for
+     * @return the matching product, or null if it is not in the trolley
      */
     private Product findById(String productId) {
         for (Product p : getProducts()) {

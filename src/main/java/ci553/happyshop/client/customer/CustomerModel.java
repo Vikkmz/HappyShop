@@ -46,12 +46,12 @@ public class CustomerModel {
         this.trolley = createTrolley();
     }
 
-    //
-    //Factory Method: creates the trolley used by this model.
-    //Subclasses can override this to use a different kind of trolley.
-    //
-     // @return a new, empty Trolley
-     //
+    /**
+    *Factory Method: creates the trolley used by this model.
+    *Subclasses can override this to use a different kind of trolley.
+    *
+     * @return a new, empty Trolley
+     */
 
     protected Trolley createTrolley() {
         return new Trolley();

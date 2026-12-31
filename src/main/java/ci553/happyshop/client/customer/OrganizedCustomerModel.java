@@ -5,8 +5,8 @@ import ci553.happyshop.catalogue.Trolley;
 import ci553.happyshop.storageAccess.DatabaseRW;
 
 /**
-// A CustomerModel that uses an {@link OrganizedTrolley}, so duplicate
-//products are merged and the trolley is kept sorted by product ID
+* A CustomerModel that uses an {@link OrganizedTrolley}, so duplicate
+* products are merged and the trolley is kept sorted by product ID
 */
 
 public class OrganizedCustomerModel extends CustomerModel {
