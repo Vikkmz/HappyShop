@@ -22,7 +22,7 @@ public class CustomerModel {
                                   //Benefits: Flexibility: Easily change the database implementation.
 
     private Product searchResult =null; // product found from search
-    private Trolley trolley =  new Trolley(); // holds the products currently in the customer's trolley
+    private Trolley trolley; // created by createTrolley() so subclasses can choose the trolley type
 
     // Data passed to CustomerView for UI updates (including search, trolley and receipt page)
     private String searchResultImageName = "imageHolder.jpg";
@@ -43,8 +43,19 @@ public class CustomerModel {
     // Dependency Injection via constructor
     public CustomerModel(DatabaseRW databaseRW){
         this.databaseRW = databaseRW;
+        this.trolley = createTrolley();
     }
 
+    //
+    //Factory Method: creates the trolley used by this model.
+    //Subclasses can override this to use a different kind of trolley.
+    //
+     // @return a new, empty Trolley
+     //
+
+    protected Trolley createTrolley() {
+        return new Trolley();
+    }
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search(){
         String productId = cusView.tfId.getText().trim();
