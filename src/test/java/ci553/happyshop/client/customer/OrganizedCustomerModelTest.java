@@ -15,3 +15,5 @@ class OrganizedCustomerModelTest {
         assertInstanceOf(OrganizedTrolley.class, model.getTrolley());
     }
 }
+
+

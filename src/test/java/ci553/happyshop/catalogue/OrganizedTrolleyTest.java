@@ -49,4 +49,12 @@ class OrganizedTrolleyTest {
         assertEquals("0002", trolley.getProducts().get(1).getProductId());
         assertEquals("0003", trolley.getProducts().get(2).getProductId());
     }
+    @Test
+    void clear_emptiesTheTrolley() {
+        trolley.addProduct(product("0001"));    // put something in
+
+        trolley.clear();      // empty it
+
+        assertTrue(trolley.getProducts().isEmpty()); // check nothing is left
+    }
 }
